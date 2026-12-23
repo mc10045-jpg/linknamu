@@ -1,0 +1,30 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --background: #f4f7f3;
+  --foreground: #1b241d;
+  --muted: #566359;
+  --card: #ffffff;
+  --line: #d5ded5;
+  --accent: #2f7d4a;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #121813;
+  --foreground: #ecf2ec;
+  --muted: #a3b1a6;
+  --card: #1c251e;
+  --line: #334036;
+  --accent: #6cc48a;
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic",
+    "Noto Sans KR", system-ui, sans-serif;
+}
