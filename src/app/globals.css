@@ -2,29 +2,73 @@
 @tailwind components;
 @tailwind utilities;
 
+/* 연말 분위기 팔레트: 아이보리 바탕 + 와인 레드, 파인 그린, 샴페인 골드 빛 */
 :root {
   color-scheme: light;
-  --background: #f4f7f3;
-  --foreground: #1b241d;
-  --muted: #566359;
-  --card: #ffffff;
-  --line: #d5ded5;
-  --accent: #2f7d4a;
+  --background: #fbf7f1;
+  --foreground: #1f1a1c;
+  --muted: #6b5f63;
+  --card: rgba(255, 255, 255, 0.5);
+  --card-hover: rgba(255, 255, 255, 0.72);
+  --line: rgba(255, 255, 255, 0.75);
+  --accent: #b4384a;
+  --glow-red: rgba(214, 72, 92, 0.22);
+  --glow-gold: rgba(232, 186, 102, 0.3);
+  --glow-green: rgba(64, 128, 96, 0.2);
+  --shadow: 0 1px 2px rgba(60, 30, 40, 0.04),
+    0 8px 24px -12px rgba(60, 30, 40, 0.18);
+  --shadow-hover: 0 1px 2px rgba(60, 30, 40, 0.05),
+    0 14px 32px -14px rgba(60, 30, 40, 0.26);
+  --highlight: inset 0 1px 0 rgba(255, 255, 255, 0.7);
 }
 
 .dark {
   color-scheme: dark;
-  --background: #121813;
-  --foreground: #ecf2ec;
-  --muted: #a3b1a6;
-  --card: #1c251e;
-  --line: #334036;
-  --accent: #6cc48a;
+  --background: #0d1513;
+  --foreground: #f4eee8;
+  --muted: #b3a8a4;
+  --card: rgba(255, 255, 255, 0.06);
+  --card-hover: rgba(255, 255, 255, 0.1);
+  --line: rgba(255, 255, 255, 0.12);
+  --accent: #e8b866;
+  --glow-red: rgba(150, 36, 58, 0.38);
+  --glow-gold: rgba(200, 150, 70, 0.16);
+  --glow-green: rgba(30, 96, 72, 0.4);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.2), 0 10px 28px -14px rgba(0, 0, 0, 0.6);
+  --shadow-hover: 0 1px 2px rgba(0, 0, 0, 0.25),
+    0 16px 36px -14px rgba(0, 0, 0, 0.7);
+  --highlight: inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
 body {
+  min-height: 100vh;
   color: var(--foreground);
-  background: var(--background);
-  font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic",
-    "Noto Sans KR", system-ui, sans-serif;
+  background-color: var(--background);
+  font-family: "Pretendard Variable", "Pretendard", "Apple SD Gothic Neo",
+    "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
+  letter-spacing: -0.01em;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 스크롤해도 움직이지 않는 그라데이션 배경 (iOS에서도 고정되도록 fixed 레이어 사용) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(60% 45% at 12% 8%, var(--glow-red), transparent 70%),
+    radial-gradient(55% 40% at 92% 18%, var(--glow-gold), transparent 70%),
+    radial-gradient(70% 50% at 50% 105%, var(--glow-green), transparent 70%),
+    var(--background);
+}
+
+/* 유리 느낌 카드 공통 스타일 */
+.glass {
+  background-color: var(--card);
+  border: 1px solid var(--line);
+  box-shadow: var(--highlight), var(--shadow);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
 }

@@ -5,17 +5,19 @@ export type LinkItem = {
   /** 클릭 수를 저장할 때 쓰는 고유 이름. 한 번 정하면 바꾸지 않는 것이 좋습니다. */
   id: string;
   title: string;
+  /** 카드 제목 앞에 크게 보여줄 이모지 (선택) */
+  emoji?: string;
   url: string;
 };
 
 export const profile = {
-  name: "김클로",
-  bio: "세계 최강 바이브코더",
-  image: "/profile.svg",
+  name: "김개발",
+  bio: "풀스택 개발자 : 요즘에는 AI개발에 관심이 많아요",
+  image: "/profile.jpg",
 };
 
 export const links: LinkItem[] = [
-  { id: "github", title: "GitHub", url: "https://example.com/github" },
-  { id: "linkedin", title: "LinkedIn", url: "https://example.com/linkedin" },
-  { id: "blog", title: "Blog", url: "https://example.com/blog" },
+  { id: "tesla", emoji: "🚗", title: "테슬라", url: "https://www.tesla.com" },
+  { id: "evenrealities", emoji: "👓", title: "이븐리얼리티스", url: "https://www.evenrealities.com" },
+  { id: "google", emoji: "🔍", title: "구글", url: "https://www.google.co.kr" },
 ];

@@ -5,12 +5,12 @@ import { links } from "@/data/profile";
 
 export default function Home() {
   return (
-    <main className="relative mx-auto min-h-screen w-full max-w-md px-8 pb-16 pt-14">
-      <div className="absolute right-4 top-4">
+    <main className="relative mx-auto min-h-screen w-full max-w-[26rem] px-7 pb-20 pt-20 sm:px-8 sm:pt-24">
+      <div className="absolute right-5 top-5">
         <ThemeToggle />
       </div>
       <Profile />
-      <ul className="mt-12 space-y-6">
+      <ul className="mt-10 space-y-4 sm:mt-12">
         {links.map((link) => (
           <li key={link.id}>
             <LinkCard link={link} />
