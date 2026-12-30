@@ -23,14 +23,14 @@ export async function POST(
       );
     }
 
-    await db
+    const doc = await db
       .collection<ClickDoc>("clicks")
-      .updateOne(
+      .findOneAndUpdate(
         { _id: params.id },
         { $inc: { count: 1 }, $set: { updatedAt: new Date() } },
-        { upsert: true },
+        { upsert: true, returnDocument: "after" },
       );
-    return new NextResponse(null, { status: 204 });
+    return NextResponse.json({ count: doc?.count ?? 0 });
   } catch (error) {
     console.error("클릭 수 저장 실패:", error);
     return NextResponse.json(
